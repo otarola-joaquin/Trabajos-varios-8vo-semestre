@@ -149,6 +149,9 @@ def figura5():
     for ax, (n, f, kp, ki) in zip(axs.flat, MEDICIONES):
         d = cargar(f); v, u = d[:, 1], d[:, 4]; t = np.arange(len(v)) * DT
         vs, _ = simular(kp, ki, len(v))
+
+
+
         ax.plot(t, v, color='#b0b0b0', lw=0.6, label='Medida')
         ax.plot(t, filtrar(v), color='k', lw=0.9, label='Filtrada')
         ax.plot(t, vs, color='#1f77b4', ls='--', lw=1.0, label='Simulada')
